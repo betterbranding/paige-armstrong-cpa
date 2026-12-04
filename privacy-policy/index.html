@@ -475,6 +475,59 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   .tk path,.circle path,.mark-anim .m-mask{stroke-dashoffset:0!important;opacity:1!important}
 }
 @media print{.site-header,.mbar,.mnav,.site-footer .foot-seal{display:none}body{background:#fff;padding:0}}
+
+html.bk-open{overflow:hidden}
+.bk{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:clamp(12px,3vw,32px)}
+.bk[hidden]{display:none}
+.bk-scrim{position:absolute;inset:0;background:rgba(28,49,43,.58);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .28s var(--ease)}
+.bk-panel{position:relative;width:min(960px,100%);max-height:min(860px,calc(100dvh - 24px));display:flex;flex-direction:column;background:var(--linen);border-radius:var(--radius);box-shadow:var(--shadow-paper);overflow:hidden;
+  transform:translateY(18px) scale(.985);opacity:0;transition:transform .32s var(--ease),opacity .28s var(--ease)}
+.bk.is-in .bk-scrim{opacity:1}
+.bk.is-in .bk-panel{transform:none;opacity:1}
+.bk-panel.is-pick{width:min(640px,100%)}
+.bk-head{display:flex;align-items:center;gap:14px;padding:20px 22px 18px 26px;background:var(--green);color:var(--linen);position:relative}
+.bk-head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--clay),var(--sand))}
+.bk-titles{flex:1;min-width:0}
+.bk-eyebrow{margin:0 0 2px;font:700 .72rem/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--sand)}
+.bk-head h2{margin:0;font:600 clamp(1.35rem,2.6vw,1.7rem)/1.15 var(--serif);color:var(--linen)}
+.bk-icon-btn{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid rgba(251,247,241,.28);background:transparent;color:var(--linen);display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s}
+.bk-icon-btn:hover{background:rgba(251,247,241,.1);border-color:var(--linen)}
+.bk-icon-btn:focus-visible{outline:2px solid var(--sand);outline-offset:2px}
+.bk-icon-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bk-body{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
+.bk-pick{padding:22px 22px 20px;display:grid;gap:12px}
+.bk-opt{display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:18px 18px 18px 16px;border-radius:16px;border:1px solid var(--green-100);background:#fff;color:var(--ink);cursor:pointer;
+  box-shadow:var(--shadow-card);transition:border-color .2s,transform .2s var(--ease),box-shadow .2s}
+.bk-opt:hover{border-color:var(--green-300);transform:translateY(-2px)}
+.bk-opt:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+.bk-ico{flex:none;width:50px;height:50px;border-radius:14px;background:var(--green-50);color:var(--green);display:grid;place-items:center}
+.bk-ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.bk-txt{flex:1;min-width:0;display:grid;gap:4px}
+.bk-name{font:600 1.12rem/1.25 var(--serif);color:var(--green-800);display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.bk-min{font:700 .7rem/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--clay-deep);background:var(--clay-50);border:1px solid var(--clay-100);padding:5px 8px;border-radius:999px}
+.bk-desc{font:400 .93rem/1.5 var(--sans);color:#4a5551}
+.bk-arr{flex:none;width:22px;height:22px;fill:none;stroke:var(--green);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s var(--ease)}
+.bk-opt:hover .bk-arr{transform:translateX(3px)}
+.bk-hours{margin:6px 2px 0;font:400 .9rem/1.5 var(--sans);color:#4a5551}
+.bk-hours b{color:var(--green-800);margin-right:6px}
+.bk-alt{margin:0 2px;font:400 .9rem/1.5 var(--sans);color:#4a5551}
+.bk-alt a{color:var(--green);font-weight:600;text-underline-offset:3px}
+.bk-cal{position:relative;background:#fff;height:min(700px,calc(100dvh - 140px))}
+.bk-cal iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+.bk-load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:12px;font:500 .95rem var(--sans);color:var(--green-700);background:#fff;transition:opacity .25s}
+.bk-load.is-done{opacity:0;pointer-events:none}
+.bk-spin{width:22px;height:22px;border-radius:50%;border:2.5px solid var(--green-100);border-top-color:var(--green);animation:bkspin .8s linear infinite}
+@keyframes bkspin{to{transform:rotate(360deg)}}
+@media (max-width:640px){
+  .bk{padding:0;align-items:flex-end}
+  .bk-panel,.bk-panel.is-pick{width:100%;max-height:calc(100dvh - 10px);border-radius:22px 22px 0 0;transform:translateY(40px)}
+  .bk-head{padding:16px 14px 14px 18px}
+  .bk-pick{padding:16px 14px calc(18px + env(safe-area-inset-bottom))}
+  .bk-opt{padding:14px 12px;gap:12px}
+  .bk-ico{width:42px;height:42px}
+  .bk-cal{height:calc(100dvh - 96px)}
+}
+@media (prefers-reduced-motion:reduce){.bk-scrim,.bk-panel,.bk-opt,.bk-arr{transition:none}.bk-spin{animation-duration:2s}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"AccountingService","@id":"https://www.paigeaccounting.com/#business","name":"Paige Armstrong CPA","url":"https://www.paigeaccounting.com/","email":"tax@paigeaccounting.com","foundingDate":"1992","image":"https://betterbranding.github.io/paige-armstrong-cpa/assets/img/og-image.jpg?v=20684b39ec","logo":"https://betterbranding.github.io/paige-armstrong-cpa/assets/img/logo-stacked-full.png?v=700e944b81","address":{"@type":"PostalAddress","streetAddress":"206 N Dove Rd","addressLocality":"Grapevine","addressRegion":"TX","postalCode":"76051","addressCountry":"US"},"areaServed":{"@type":"City","name":"Grapevine","containedInPlace":{"@type":"State","name":"Texas"}},"hasMap":"https://www.google.com/maps/search/?api=1&query=Paige+Armstrong+CPA+206+N+Dove+Rd+Grapevine+TX+76051","makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Individual tax preparation"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Business tax returns"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Bookkeeping and accounting"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Payroll and payroll taxes"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Sales tax and franchise tax"}}]},{"@type":"WebSite","@id":"https://www.paigeaccounting.com/#website","url":"https://www.paigeaccounting.com/","name":"Paige Armstrong CPA","publisher":{"@id":"https://www.paigeaccounting.com/#business"}},{"@type":"WebPage","@id":"https://www.paigeaccounting.com/privacy-policy#webpage","url":"https://www.paigeaccounting.com/privacy-policy","name":"Privacy Policy | Paige Armstrong CPA","isPartOf":{"@id":"https://www.paigeaccounting.com/#website"},"about":{"@id":"https://www.paigeaccounting.com/#business"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.paigeaccounting.com/"},{"@type":"ListItem","position":2,"name":"Privacy Policy","item":"https://www.paigeaccounting.com/privacy-policy"}]}]}</script>
 </head>
@@ -599,6 +652,43 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   </div>
 </footer>
 <div class="mbar"><a class="btn btn-ghost" href="mailto:tax@paigeaccounting.com">Email</a><a class="btn btn-primary" href="/contact#start">Get started</a></div>
+<div class="bk" id="book" role="dialog" aria-modal="true" aria-labelledby="bk-title" aria-hidden="true" hidden>
+  <div class="bk-scrim" data-bk-close></div>
+  <div class="bk-panel">
+    <div class="bk-head">
+      <button type="button" class="bk-icon-btn bk-back" data-bk-back aria-label="Back to appointment types" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m5-5-5 5 5 5"/></svg></button>
+      <div class="bk-titles">
+        <p class="bk-eyebrow">Book a time with Paige</p>
+        <h2 id="bk-title" data-bk-title>How can we help?</h2>
+      </div>
+      <button type="button" class="bk-icon-btn bk-x" data-bk-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="bk-body">
+      <div class="bk-pick" data-bk-pick>
+        <button type="button" class="bk-opt" data-bk-cal="drop">
+          <span class="bk-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V9Z"/><path d="M4 9l2.5-4h11L20 9"/><path d="M12 12v5m-2.5-2.5L12 17l2.5-2.5"/></svg></span>
+          <span class="bk-txt"><span class="bk-name">Tax Drop-Off <span class="bk-min">15 min</span></span>
+          <span class="bk-desc">A quick visit to drop off your tax documents at our Grapevine office. We’ll make sure everything is there.</span></span><svg class="bk-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
+        </button>
+        <button type="button" class="bk-opt" data-bk-cal="assess">
+          <span class="bk-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></svg></span>
+          <span class="bk-txt"><span class="bk-name">Tax Assessment <span class="bk-min">60 min</span></span>
+          <span class="bk-desc">Sit down with Paige to review your documents, income and deductions, and plan the best approach for your return.</span></span><svg class="bk-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
+        </button>
+        <button type="button" class="bk-opt" data-bk-cal="consult">
+          <span class="bk-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H9l-4 3v-3H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/><path d="M16 9h4a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-1v3l-4-3h-3"/></svg></span>
+          <span class="bk-txt"><span class="bk-name">General Consult <span class="bk-min">60 min</span></span>
+          <span class="bk-desc">Talk through bookkeeping, payroll, business taxes or anything else on your mind.</span></span><svg class="bk-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
+        </button>
+        <p class="bk-hours"><b>Office hours</b> Monday to Thursday, 9 AM to 5 PM Central</p>
+        <p class="bk-alt">Rather send a note? <a href="/contact#start" data-bk-note>Write to us</a> or email <a href="mailto:tax@paigeaccounting.com">tax@paigeaccounting.com</a>.</p>
+      </div>
+      <div class="bk-cal" data-bk-frame hidden>
+        <div class="bk-load" data-bk-load><span class="bk-spin" aria-hidden="true"></span>Loading available times…</div>
+      </div>
+    </div>
+  </div>
+</div>
 <script>
 (function () {
   var d = document, w = window;
@@ -736,6 +826,90 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   });
 
   var yr = d.querySelector('[data-year]'); if (yr) yr.textContent = String(new Date().getFullYear());
+})();
+
+(function () {
+  var d = document, w = window, root = d.getElementById('book');
+  if (!root) return;
+  var CALS = {"drop": {"id": "suPPSOgK1wY3oYYAHLwK", "name": "Tax Drop-Off"}, "assess": {"id": "zkR37Haa8CPABWawgjgc", "name": "Tax Assessment"}, "consult": {"id": "AQiJ8vbr7YLC6Pcyg30k", "name": "General Consult"}}, SVC = {"individual": "assess", "business": "assess", "texas": "consult", "bookkeeping": "consult", "payroll": "consult"}, WIDGET = "https://api.leadconnectorhq.com/widget/booking/";
+  var panel = root.querySelector('.bk-panel'), pick = root.querySelector('[data-bk-pick]'), frameBox = root.querySelector('[data-bk-frame]');
+  var title = root.querySelector('[data-bk-title]'), back = root.querySelector('[data-bk-back]'), load = root.querySelector('[data-bk-load]');
+  var lastFocus = null, open = false;
+  function push(ev, extra) { if (w.dataLayer) { var o = { event: ev }; for (var k in extra) o[k] = extra[k]; w.dataLayer.push(o); } }
+  function showPick() {
+    pick.hidden = false; frameBox.hidden = true; back.hidden = true; panel.classList.add('is-pick');
+    title.textContent = 'How can we help?';
+    var f = frameBox.querySelector('iframe'); if (f) f.remove();
+  }
+  function showCal(key) {
+    var c = CALS[key]; if (!c) return showPick();
+    pick.hidden = true; frameBox.hidden = false; back.hidden = false; panel.classList.remove('is-pick');
+    title.textContent = c.name;
+    load.classList.remove('is-done');
+    var f = frameBox.querySelector('iframe'); if (f) f.remove();
+    f = d.createElement('iframe');
+    f.title = 'Book a ' + c.name + ' with Paige Armstrong CPA';
+    f.src = WIDGET + c.id; f.setAttribute('allow', 'payment'); f.setAttribute('loading', 'eager');
+    f.addEventListener('load', function () { load.classList.add('is-done'); });
+    frameBox.appendChild(f);
+    push('booking_calendar_selected', { booking_calendar: c.name });
+    setTimeout(function () { back.focus(); }, 30);
+  }
+  function openModal(key, trigger) {
+    lastFocus = trigger || d.activeElement;
+    root.hidden = false; root.setAttribute('aria-hidden', 'false');
+    d.documentElement.classList.add('bk-open');
+    if (key && CALS[key]) showCal(key); else showPick();
+    requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('is-in'); }); });
+    open = true;
+    if (!key) setTimeout(function () { var b = pick.querySelector('.bk-opt'); if (b) b.focus(); }, 60);
+    push('booking_modal_open', { booking_source: (trigger && trigger.textContent || '').trim().slice(0, 60) });
+  }
+  function closeModal() {
+    if (!open) return;
+    open = false; root.classList.remove('is-in'); root.setAttribute('aria-hidden', 'true');
+    d.documentElement.classList.remove('bk-open');
+    setTimeout(function () { if (!open) { root.hidden = true; showPick(); } }, 300);
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  function isBookLink(a) {
+    if (!a || a.hasAttribute('data-bk-skip') || a.closest('#book')) return false;
+    var href = a.getAttribute('href') || '';
+    if (href === '#start') return true;
+    var u; try { u = new URL(href, w.location.href); } catch (e) { return false; }
+    return u.origin === w.location.origin && /^\/contact\/?$/.test(u.pathname) && u.hash === '#start';
+  }
+  d.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest ? e.target.closest('a') : null;
+    if (!isBookLink(a)) return;
+    e.preventDefault();
+    var m = (a.getAttribute('href') || '').match(/[?&]service=([^&#]+)/);
+    openModal(a.getAttribute('data-bk-open') || (m ? SVC[decodeURIComponent(m[1])] : null), a);
+  });
+  root.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t.closest('[data-bk-close]')) { closeModal(); return; }
+    if (t.closest('[data-bk-back]')) { showPick(); var b = pick.querySelector('.bk-opt'); if (b) b.focus(); return; }
+    var opt = t.closest('[data-bk-cal]'); if (opt) { showCal(opt.getAttribute('data-bk-cal')); return; }
+    var note = t.closest('[data-bk-note]');
+    if (note && /^\/contact\/?$/.test(w.location.pathname)) {
+      e.preventDefault(); closeModal();
+      var s = d.getElementById('start'); if (s) setTimeout(function () { s.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 320);
+    }
+  });
+  d.addEventListener('keydown', function (e) {
+    if (!open) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeModal(); return; }
+    if (e.key !== 'Tab') return;
+    var f = Array.prototype.filter.call(root.querySelectorAll('button,a[href],iframe'), function (el) { return !el.hidden && el.offsetParent !== null; });
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && d.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && d.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+  /* #book in the URL (e.g. from an email) opens the picker */
+  if (w.location.hash === '#book') openModal(null, null);
 })();
 </script>
 </body>
