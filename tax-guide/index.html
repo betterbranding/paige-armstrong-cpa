@@ -1377,7 +1377,7 @@ html.fv-open{overflow:hidden}
 <script>
 (function () {
   var d = document, w = window;
-  var FORM_ENDPOINT = '';
+  var FORM_ENDPOINT = 'https://backend.leadconnectorhq.com/forms/submit?formId=S92qHAuXJ9ajotEqsZTk&locationId=Ad1C4AGck1sY6YspMruz';
   d.documentElement.classList.add('js');
 
   /* header state */
@@ -1501,8 +1501,28 @@ html.fv-open{overflow:hidden}
         if (w.dataLayer) w.dataLayer.push({ event: 'lead_form_submit', form_service: data.service || '' });
       }
       if (!FORM_ENDPOINT) { setTimeout(function () { done(true); }, 500); return; }
-      fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
-        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); done(false); })
+      /* GHL form "Website Contact Form": field ids come from the form builder */
+      var ep = new URL(FORM_ENDPOINT), formId = ep.searchParams.get('formId'), locId = ep.searchParams.get('locationId');
+      var fine2 = 'I agree to receive texts from Paige Armstrong CPA at the number provided. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of service.';
+      var consent = [];
+      if (data.sms_consent_service) consent.push('Text me about my request and appointments. ' + fine2);
+      if (data.sms_consent_marketing) consent.push('Send me occasional texts with tax deadline reminders and office news. ' + fine2);
+      var digits = (data.phone || '').replace(/\D/g, ''); if (digits.length === 10) digits = '1' + digits;
+      var svc = f.elements.service;
+      var payload = {
+        first_name: data.first_name, last_name: data.last_name, email: data.email,
+        u9EPZsv54DjS3DmR8yOG: svc && svc.value ? svc.options[svc.selectedIndex].text : '',
+        uLA2ChOCXq1xmYWXwVNt: data.message || '',
+        formId: formId, location_id: locId, Timezone: 'America/Chicago',
+        eventData: { source: d.referrer || 'direct', referrer: d.referrer || '', url_params: p, page: { url: w.location.href, title: d.title }, timestamp: Date.now(), type: 'page-visit', parentId: formId, pageVisitType: 'form', domain: w.location.hostname, version: 'v3', parentName: 'Website Contact Form', documentURL: w.location.href, medium: 'form', mediumId: formId }
+      };
+      if (digits) payload.phone = '+' + digits;
+      if (consent.length) payload.terms_and_conditions = consent.join(' | ');
+      var fd = new FormData();
+      fd.append('formData', JSON.stringify(payload)); fd.append('locationId', locId); fd.append('formId', formId);
+      fetch(FORM_ENDPOINT, { method: 'POST', body: fd })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (r) { if (!r || !r.contactId) throw new Error('not saved'); done(false); })
         .catch(function () {
           btn.disabled = false; btn.innerHTML = label;
           status.textContent = 'Something went wrong sending your note. Please email tax@paigeaccounting.com.';
