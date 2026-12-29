@@ -1444,11 +1444,17 @@ html.fv-open{overflow:hidden}
     Array.prototype.forEach.call(draws, function (el) { el.classList.add('is-drawn'); });
   }
 
-  /* GHL contact form embed: GHL handles bot check, storage, consent record and office email */
+  /* GHL contact form embed: GHL handles bot check, storage, consent record and office email.
+     The form redirects to /contact?sent=1 after a submission. */
   var gf = d.querySelector('[data-ghl-form]');
-  if (gf) {
-    var keep = (w.location.search || '').replace(/^[?]/, '').split('&').filter(function (kv) { return /^(utm_|gclid|fbclid|msclkid)/.test(kv); });
-    if (keep.length) gf.src += '?' + keep.join('&');
+  if (gf && /[?&]sent=1(&|$)/.test(w.location.search)) {
+    var card = gf.parentNode, ok = card.querySelector('.form-success');
+    Array.prototype.forEach.call(card.children, function (el) { if (el !== ok) el.hidden = true; });
+    gf.style.display = 'none'; ok.hidden = false;
+    var tk = ok.querySelector('.tk'); if (tk) setTimeout(function () { tk.classList.add('is-drawn'); }, 300);
+    setTimeout(function () { card.scrollIntoView({ block: 'center' }); }, 200);
+    if (w.dataLayer) w.dataLayer.push({ event: 'lead_form_submit' });
+  } else if (gf) {
     var fe = d.createElement('script'); fe.src = 'https://link.msgsndr.com/js/form_embed.js'; fe.async = true; d.body.appendChild(fe);
   }
 

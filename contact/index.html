@@ -754,6 +754,11 @@ html.bk-open{overflow:hidden}
   <p class="muted">It takes about a minute. For your security, please don&rsquo;t include Social Security numbers or tax documents.</p>
   <iframe class="ghl-form" data-ghl-form="S92qHAuXJ9ajotEqsZTk" src="https://api.leadconnectorhq.com/widget/form/S92qHAuXJ9ajotEqsZTk" id="inline-S92qHAuXJ9ajotEqsZTk" title="Contact form" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-activation-type="alwaysActivated" data-deactivation-type="neverDeactivate" data-form-name="Website Contact Form" data-height="960" data-layout-iframe-id="inline-S92qHAuXJ9ajotEqsZTk" data-form-id="S92qHAuXJ9ajotEqsZTk"></iframe>
   <p class="form-alt">Prefer email? Write to <a href="mailto:tax@paigeaccounting.com">tax@paigeaccounting.com</a>.</p>
+  <div class="form-success" hidden>
+    <svg class="tk" viewBox="0 0 24 22" aria-hidden="true" focusable="false"><path pathLength="1" d="M3.5 12.5 9 18.5C11.5 12 15 7 20.5 3.5"/></svg>
+    <h3>Thank you.</h3>
+    <p>Your note is on its way to Paige&rsquo;s office, and we&rsquo;ll be in touch soon. If it&rsquo;s urgent, email <a class="text-link" href="mailto:tax@paigeaccounting.com">tax@paigeaccounting.com</a>.</p>
+  </div>
 </div>
   </div>
 </section>
@@ -994,11 +999,17 @@ html.bk-open{overflow:hidden}
     Array.prototype.forEach.call(draws, function (el) { el.classList.add('is-drawn'); });
   }
 
-  /* GHL contact form embed: GHL handles bot check, storage, consent record and office email */
+  /* GHL contact form embed: GHL handles bot check, storage, consent record and office email.
+     The form redirects to /contact?sent=1 after a submission. */
   var gf = d.querySelector('[data-ghl-form]');
-  if (gf) {
-    var keep = (w.location.search || '').replace(/^[?]/, '').split('&').filter(function (kv) { return /^(utm_|gclid|fbclid|msclkid)/.test(kv); });
-    if (keep.length) gf.src += '?' + keep.join('&');
+  if (gf && /[?&]sent=1(&|$)/.test(w.location.search)) {
+    var card = gf.parentNode, ok = card.querySelector('.form-success');
+    Array.prototype.forEach.call(card.children, function (el) { if (el !== ok) el.hidden = true; });
+    gf.style.display = 'none'; ok.hidden = false;
+    var tk = ok.querySelector('.tk'); if (tk) setTimeout(function () { tk.classList.add('is-drawn'); }, 300);
+    setTimeout(function () { card.scrollIntoView({ block: 'center' }); }, 200);
+    if (w.dataLayer) w.dataLayer.push({ event: 'lead_form_submit' });
+  } else if (gf) {
     var fe = d.createElement('script'); fe.src = 'https://link.msgsndr.com/js/form_embed.js'; fe.async = true; d.body.appendChild(fe);
   }
 
