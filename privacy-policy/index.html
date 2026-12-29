@@ -1011,7 +1011,7 @@ html.bk-open{overflow:hidden}
   /* GHL contact form embed: GHL handles bot check, storage, consent record and office email */
   var gf = d.querySelector('[data-ghl-form]');
   if (gf) {
-    var keep = (w.location.search || '').replace(/^\\?/, '').split('&').filter(function (kv) { return /^(utm_|gclid|fbclid|msclkid)/.test(kv); });
+    var keep = (w.location.search || '').replace(/^[?]/, '').split('&').filter(function (kv) { return /^(utm_|gclid|fbclid|msclkid)/.test(kv); });
     if (keep.length) gf.src += '?' + keep.join('&');
     var fe = d.createElement('script'); fe.src = 'https://link.msgsndr.com/js/form_embed.js'; fe.async = true; d.body.appendChild(fe);
   }
