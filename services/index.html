@@ -300,6 +300,7 @@ html.menu-open{overflow:hidden}
 .form-card h3{font-size:1.6rem}
 .form-card > p.muted{margin-top:6px}
 .lead-form{display:grid;gap:16px;margin-top:22px}
+.ghl-form{display:block;width:100%;height:960px;border:0;margin:20px 0 6px;background:transparent}
 .f-row{display:grid;gap:16px}
 @media (min-width:600px){.f-row.two{grid-template-columns:1fr 1fr}}
 .f{display:grid;gap:7px}
@@ -1027,7 +1028,6 @@ html.bk-open{overflow:hidden}
 <script>
 (function () {
   var d = document, w = window;
-  var FORM_ENDPOINT = 'https://backend.leadconnectorhq.com/forms/submit?formId=S92qHAuXJ9ajotEqsZTk&locationId=Ad1C4AGck1sY6YspMruz';
   d.documentElement.classList.add('js');
 
   /* header state */
@@ -1094,91 +1094,13 @@ html.bk-open{overflow:hidden}
     Array.prototype.forEach.call(draws, function (el) { el.classList.add('is-drawn'); });
   }
 
-  /* lead forms */
-  function params() {
-    var out = {}, q = (w.location.search || '').replace(/^\?/, '').split('&');
-    q.forEach(function (kv) { if (!kv) return; var i = kv.indexOf('='), k = decodeURIComponent(i < 0 ? kv : kv.slice(0, i)), v = i < 0 ? '' : decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' ')); if (/^(utm_|gclid|fbclid|msclkid)/.test(k)) out[k] = v; });
-    return out;
+  /* GHL contact form embed: GHL handles bot check, storage, consent record and office email */
+  var gf = d.querySelector('[data-ghl-form]');
+  if (gf) {
+    var keep = (w.location.search || '').replace(/^\\?/, '').split('&').filter(function (kv) { return /^(utm_|gclid|fbclid|msclkid)/.test(kv); });
+    if (keep.length) gf.src += '?' + keep.join('&');
+    var fe = d.createElement('script'); fe.src = 'https://link.msgsndr.com/js/form_embed.js'; fe.async = true; d.body.appendChild(fe);
   }
-  Array.prototype.forEach.call(d.querySelectorAll('[data-lead-form]'), function (f) {
-    var status = f.querySelector('.form-status');
-    var success = f.parentNode.querySelector('.form-success');
-    var phone = f.querySelector('[name=phone]');
-    var smsBoxes = f.querySelectorAll('.consent input[type=checkbox]');
-    function needPhone() { var any = false; Array.prototype.forEach.call(smsBoxes, function (b) { if (b.checked) any = true; }); return any; }
-    Array.prototype.forEach.call(smsBoxes, function (b) { b.addEventListener('change', function () { if (phone) phone.required = needPhone(); }); });
-    f.addEventListener('submit', function (e) {
-      e.preventDefault();
-      status.textContent = '';
-      var bad = null;
-      Array.prototype.forEach.call(f.querySelectorAll('input,select,textarea'), function (el) {
-        el.removeAttribute('aria-invalid');
-        var v = (el.value || '').trim();
-        var invalid = (el.required && !v) || (el.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) || (el.name === 'phone' && v && v.replace(/\D/g, '').length < 10);
-        if (invalid) { el.setAttribute('aria-invalid', 'true'); if (!bad) bad = el; }
-      });
-      if (bad) {
-        status.textContent = bad.name === 'phone' && needPhone() && !bad.value.trim() ? 'Please add a mobile number so we can text you.' : 'Please check the highlighted field.';
-        bad.focus();
-        return;
-      }
-      var data = {};
-      Array.prototype.forEach.call(f.elements, function (el) {
-        if (!el.name) return;
-        if (el.type === 'checkbox') data[el.name] = el.checked; else data[el.name] = (el.value || '').trim();
-      });
-      var fine = f.querySelector('.consent-fine');
-      data.sms_consent_language = fine ? fine.textContent.replace(/\s+/g, ' ').trim() : '';
-      data.page_url = w.location.href;
-      data.page_title = d.title;
-      data.referrer = d.referrer || '';
-      data.submitted_at = new Date().toISOString();
-      data.source = 'Website form';
-      var p = params(); for (var k in p) data[k] = p[k];
-      var btn = f.querySelector('button[type=submit]');
-      var label = btn.innerHTML;
-      btn.disabled = true; btn.innerHTML = 'Sending...';
-      function done(preview) {
-        var first = data.first_name || 'there';
-        if (success) {
-          success.querySelector('[data-first]').textContent = first;
-          var tag = success.querySelector('.preview-tag'); if (tag) tag.hidden = !preview;
-          f.hidden = true; success.hidden = false;
-          var tk = success.querySelector('.tk'); if (tk) setTimeout(function () { tk.classList.add('is-drawn'); }, 60);
-          success.setAttribute('tabindex', '-1'); success.focus({ preventScroll: true });
-          var sr = success.getBoundingClientRect(); if (sr.top < 90 || sr.bottom > (w.innerHeight || 800)) success.scrollIntoView({ block: 'center' });
-        }
-        if (w.dataLayer) w.dataLayer.push({ event: 'lead_form_submit', form_service: data.service || '' });
-      }
-      if (!FORM_ENDPOINT) { setTimeout(function () { done(true); }, 500); return; }
-      /* GHL form "Website Contact Form": field ids come from the form builder */
-      var ep = new URL(FORM_ENDPOINT), formId = ep.searchParams.get('formId'), locId = ep.searchParams.get('locationId');
-      var fine2 = 'I agree to receive texts from Paige Armstrong CPA at the number provided. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of service.';
-      var consent = [];
-      if (data.sms_consent_service) consent.push('Text me about my request and appointments. ' + fine2);
-      if (data.sms_consent_marketing) consent.push('Send me occasional texts with tax deadline reminders and office news. ' + fine2);
-      var digits = (data.phone || '').replace(/\D/g, ''); if (digits.length === 10) digits = '1' + digits;
-      var svc = f.elements.service;
-      var payload = {
-        first_name: data.first_name, last_name: data.last_name, email: data.email,
-        u9EPZsv54DjS3DmR8yOG: svc && svc.value ? svc.options[svc.selectedIndex].text : '',
-        uLA2ChOCXq1xmYWXwVNt: data.message || '',
-        formId: formId, location_id: locId, Timezone: 'America/Chicago',
-        eventData: { source: d.referrer || 'direct', referrer: d.referrer || '', url_params: p, page: { url: w.location.href, title: d.title }, timestamp: Date.now(), type: 'page-visit', parentId: formId, pageVisitType: 'form', domain: w.location.hostname, version: 'v3', parentName: 'Website Contact Form', documentURL: w.location.href, medium: 'form', mediumId: formId }
-      };
-      if (digits) payload.phone = '+' + digits;
-      if (consent.length) payload.terms_and_conditions = consent.join(' | ');
-      var fd = new FormData();
-      fd.append('formData', JSON.stringify(payload)); fd.append('locationId', locId); fd.append('formId', formId);
-      fetch(FORM_ENDPOINT, { method: 'POST', body: fd })
-        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-        .then(function (r) { if (!r || !r.contactId) throw new Error('not saved'); done(false); })
-        .catch(function () {
-          btn.disabled = false; btn.innerHTML = label;
-          status.textContent = 'Something went wrong sending your note. Please email tax@paigeaccounting.com.';
-        });
-    });
-  });
 
   var yr = d.querySelector('[data-year]'); if (yr) yr.textContent = String(new Date().getFullYear());
 })();

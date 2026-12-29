@@ -15,4 +15,4 @@ SEO title in page settings = the title below. Loader in BODY only, never in the 
 | Privacy Policy | `privacy-policy` | Privacy Policy \| Paige Armstrong CPA | `ghl/loader-v7/privacy-policy.html` | `ghl/header-meta/privacy-policy.html` |
 | Terms of Service | `terms` | Terms of Service \| Paige Armstrong CPA | `ghl/loader-v7/terms.html` | `ghl/header-meta/terms.html` |
 
-Before launch: set PA_FORM_ENDPOINT to the GHL inbound webhook URL and rebuild (forms are in preview mode until then).
+The contact form is the embedded GHL form S92qHAuXJ9ajotEqsZTk (edit fields, consent text and notifications in GHL).
