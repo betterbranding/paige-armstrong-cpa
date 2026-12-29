@@ -1036,7 +1036,7 @@ html.bk-open{overflow:hidden}
             <div class="bk-f"><label for="bk-email">Email</label><input id="bk-email" name="email" type="email" autocomplete="email" inputmode="email" required><small>Please enter a valid email.</small></div>
             <div class="bk-f"><label for="bk-phone">Mobile phone</label><input id="bk-phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="(817) 555-0123" required><small>Please enter a 10-digit phone number.</small></div>
             <div class="bk-f bk-f-wide"><label for="bk-notes">Anything we should know? <span>Optional</span></label><textarea id="bk-notes" name="notes" rows="3" placeholder="For example: first-time client, business return, prior-year questions"></textarea></div>
-            <label class="bk-check bk-f-wide"><input type="checkbox" name="sms" value="yes"><span class="bk-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>Text me appointment reminders from Paige Armstrong CPA. Message and data rates may apply. Reply STOP to opt out.</span></label>
+            <label class="bk-check bk-f-wide"><input type="checkbox" name="sms" value="yes"><span class="bk-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>Text me appointment confirmations and reminders from Paige Armstrong CPA. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of service.</span></label>
             <p class="bk-legal bk-f-wide">By booking, you agree to our <a href="/terms" target="_blank">Terms</a> and <a href="/privacy-policy" target="_blank">Privacy Policy</a>.</p>
             <p class="bk-err bk-f-wide" data-bk-bookerr role="alert" hidden>That didn’t go through. The time may have just been taken. <button type="button" class="bk-link" data-bk-change>Pick another time</button> or email <a href="mailto:tax@paigeaccounting.com">tax@paigeaccounting.com</a>.</p>
           </form>
@@ -1389,7 +1389,7 @@ html.bk-open{overflow:hidden}
       title: cal.name + ' - ' + c.first + ' ' + c.last, notes: notes, calendar_notes: notes,
       eventData: { source: location.href, referrer: d.referrer || '', medium: 'calendar', mediumId: cal.id, page: { url: location.href, title: d.title }, timestamp: Date.now(), type: 'page-visit', pageVisitType: 'website', domain: location.hostname, version: 'v3' }
     };
-    if (c.sms) payload.terms_and_conditions = 'I agree to receive appointment-related texts from Paige Armstrong CPA. Message and data rates may apply. Reply STOP to opt out.';
+    if (c.sms) payload.terms_and_conditions = 'I agree to receive appointment confirmations and reminders by text from Paige Armstrong CPA. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of service.';
     nextBtn.classList.add('is-busy'); nextBtn.disabled = true; $('[data-bk-bookerr]').hidden = true;
     var fd = new FormData(); fd.append('formData', JSON.stringify(payload));
     fetch(CFG.api + '/appengine/appointment', { method: 'POST', body: fd })
